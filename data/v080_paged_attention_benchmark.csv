@@ -1,0 +1,16 @@
+concurrent_requests,cache_mode,total_active_tokens,allocated_memory_bytes,allocated_memory_kb,wasted_slots_tokens,internal_fragmentation_pct,memory_savings_pct,prefix_cache_hit_rate,step_latency_ms
+1,static_contiguous,52,524288,512.0,1996,97.46,0.0,0.0,0.42
+1,paged_attention,52,16384,16.0,12,18.75,96.88,0.0,0.18
+1,paged_with_prefix_cache,100,28672,28.0,60,10.71,94.53,0.0,0.12
+2,static_contiguous,128,1048576,1024.0,3968,96.88,0.0,0.0,0.84
+2,paged_attention,128,36864,36.0,16,11.11,96.48,0.0,0.36
+2,paged_with_prefix_cache,224,32768,32.0,0,0.0,96.88,1.0,0.24
+4,static_contiguous,352,2097152,2048.0,7840,95.7,0.0,0.0,1.68
+4,paged_attention,352,98304,96.0,32,8.33,95.31,0.0,0.72
+4,paged_with_prefix_cache,544,45056,44.0,0,0.0,97.85,1.0,0.48
+8,static_contiguous,704,4194304,4096.0,15680,95.7,0.0,0.0,3.36
+8,paged_attention,704,196608,192.0,64,8.33,95.31,0.0,1.44
+8,paged_with_prefix_cache,1088,45056,44.0,0,0.0,98.93,1.0,0.96
+16,static_contiguous,1408,8388608,8192.0,31360,95.7,0.0,0.0,6.72
+16,paged_attention,1408,393216,384.0,128,8.33,95.31,0.0,2.88
+16,paged_with_prefix_cache,2176,45056,44.0,0,0.0,99.46,1.0,1.92

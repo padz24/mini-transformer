@@ -1,0 +1,5 @@
+seq_len,mha_kv_cache_bytes,gqa_kv_cache_bytes,mha_latency_ms,gqa_latency_ms,kv_memory_reduction_pct,speedup_ratio
+64,131072,65536,81.31,73.0,50.0,1.11
+128,262144,131072,179.95,163.92,50.0,1.1
+256,524288,262144,456.36,420.2,50.0,1.09
+512,1048576,524288,1373.19,1318.26,50.0,1.04

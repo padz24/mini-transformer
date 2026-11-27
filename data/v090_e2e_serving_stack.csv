@@ -1,0 +1,5 @@
+version,name,weights_precision,memory_footprint_mb,gemm_type,speculative_speedup,avg_ttft_ms,throughput_tok_sec,oom_vulnerability
+v0.1.0,Vanilla Autoregressive,FP32 (32-bit),48.0,Floating-Point MAC,1.0,52.4,14.8,High (Crash on burst)
+v0.5.0,INT8 + Preallocated Cache,INT8 (8-bit),12.0,INT8 Multiply-Accumulate,1.0,38.6,28.5,Moderate
+v0.8.0,FP8 + Linear Spec + PagedKV,FP8 E4M3 (8-bit),11.2,FP8 Emulated LUT,2.94,22.8,84.6,Low (Virtual Paging)
+v0.9.0,BitNet + Medusa + Continuous,Ternary b1.58 (2-bit pack),3.0,Addition-Only Accumulation,4.88,8.4,182.4,Immune (Preemption/Swapping)

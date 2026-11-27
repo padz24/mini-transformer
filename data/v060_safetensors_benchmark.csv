@@ -1,0 +1,5 @@
+profile_name,num_tensors,raw_payload_mb,safetensors_bytes,npz_bytes,save_throughput_mb_s,load_throughput_mb_s,convert_throughput_mb_s,max_abs_diff,header_overhead_bytes
+tiny_256kb,4,0.25,262556,264542,44.11,51.95,17.68,0.0,412
+small_1mb,4,1.0,1048994,1050974,79.6,127.25,51.4,0.0,418
+medium_2mb,8,2.0,2097939,2100702,161.33,240.37,61.78,0.0,787
+large_4mb,16,4.0,4195832,4200174,110.94,274.18,67.14,0.0,1528

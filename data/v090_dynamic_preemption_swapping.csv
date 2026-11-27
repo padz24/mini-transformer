@@ -1,0 +1,7 @@
+concurrent_requests,physical_block_capacity,baseline_oom_errors,baseline_oom_rate_pct,preemptions_triggered,restorations_executed,v090_oom_errors,v090_success_rate_pct,completed_requests,memory_pressure_ratio
+8,16,0,0.0,6,6,0,100.0,8,1.25
+16,16,4,25.0,20,20,0,100.0,16,2.5
+24,16,12,50.0,30,30,0,100.0,24,3.75
+32,16,20,62.5,49,49,0,100.0,32,5.0
+48,16,36,75.0,75,75,0,100.0,48,7.5
+64,16,52,81.25,98,98,0,100.0,64,10.0

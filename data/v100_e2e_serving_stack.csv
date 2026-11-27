@@ -1,0 +1,6 @@
+version,release_name,precision,model_size_mb,tokens_per_pass,cpu_speedup,ttft_ms,throughput_tok_s,context_memory_scaling,oom_rate_percent,status
+v0.1.0,Vanilla Baseline,FP32 (32-bit),48.0,1.0,1.0,52.4,14.8,O(T) Unbounded,100.0,Prototype
+v0.5.0,INT8 + GQA,INT8 (8-bit),12.0,1.0,1.15,38.6,28.5,O(T) GQA Buffer,50.0,Alpha
+v0.8.0,FP8 + PagedAttn + LinSpec,FP8 E4M3 (8-bit),11.2,2.78,2.94,22.8,84.6,O(T) Virtual Blocks,81.2,Beta
+v0.9.0,BitNet + Medusa + ContBatch,Ternary b1.58 (2-bit),3.0,4.85,5.3,8.4,182.4,O(T) Preemptible Blocks,0.0,Release Candidate
+v1.0.0,Production Gold (MoE+Mamba+SIMD),Ternary b1.58 + SIMD,3.0,5.12,8.75,3.2,425.0,O(1) Constant State,0.0,General Availability

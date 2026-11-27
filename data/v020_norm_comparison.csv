@@ -1,0 +1,3 @@
+Normalization,Avg_Time_Ms,Operations
+LayerNorm (Mean + Variance),24.6733,"Mean, Var, Gamma, Beta"
+RMSNorm (Root Mean Square),15.1577,"RMS, Gamma"

@@ -1,0 +1,4 @@
+model_mode,bits,group_size,weights_memory_bytes,weights_memory_kb,memory_reduction_pct,mean_abs_error,max_abs_error,eval_perplexity,forward_ms_per_tok
+fp32_baseline,32,0,884736,864.0,0.0,0.0,0.0,62.933,3.82
+int8_per_tensor,8,0,221184,216.0,75.0,0.0014,0.0051,62.973,3.94
+int4_grouped,4,32,110592,108.0,87.5,0.0076,0.0248,63.113,4.15

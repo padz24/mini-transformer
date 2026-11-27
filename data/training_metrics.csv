@@ -1,0 +1,3 @@
+Iteration,Train_Loss,Val_Loss,Train_Perplexity,Val_Perplexity,Grad_Norm,Learning_Rate,Elapsed_Time_Sec,Sample_Snippet
+0,6.2525,6.2453,519.3,515.59,0.0,0.003,0.0,ROMEO:.  COprout moo y Qces ly ap;f
+5,6.0396,6.0464,419.72,422.59,0.4852,0.003,7.29,"ROMEO:er Senator, And une e Pambut "

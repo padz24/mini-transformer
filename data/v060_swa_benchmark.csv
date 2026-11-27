@@ -1,0 +1,5 @@
+context_len,window_size,std_kv_cache_bytes,swa_kv_cache_bytes,kv_memory_savings_pct,std_decode_ms_per_tok,swa_decode_ms_per_tok,decode_speedup_factor,active_cached_tokens
+128,128,65536,65536,0.0,5.068,5.048,1.004,128
+256,128,131072,65536,50.0,5.721,5.29,1.081,128
+512,128,262144,65536,75.0,8.145,5.243,1.553,128
+1024,128,524288,65536,87.5,7.668,3.701,2.072,128

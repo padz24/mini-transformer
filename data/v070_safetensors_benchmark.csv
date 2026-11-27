@@ -1,0 +1,6 @@
+profile_name,num_tensors,raw_payload_mb,safetensors_bytes,v060_save_mb_s,v070_save_mb_s,standard_load_mb_s,mmap_load_mb_s,mmap_speedup_factor,max_abs_diff
+tiny_256kb,4,0.25,262510,1.18,1.24,0.58,0.47,0.81,0.0
+small_1mb,4,1.0,1048948,0.7,0.74,0.42,4.08,9.71,0.0
+medium_2mb,8,2.0,2097861,11.16,11.75,15.36,89.62,5.83,0.0
+large_4mb,16,4.0,4195690,14.76,21.45,13.35,215.32,16.13,0.0
+xlarge_16mb,32,16.0,16779993,11.81,17.17,21.6,616.13,28.52,0.0

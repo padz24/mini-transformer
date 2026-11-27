@@ -1,0 +1,5 @@
+tokenizer_name,tokenizer_type,vocab_size,total_chars,total_tokens,compression_ratio,chars_per_token,sequence_length_reduction_pct,shannon_entropy_bits_per_token,entropy_bits_per_char,train_time_sec,encode_time_sec,decode_time_sec,lossless_roundtrip
+CharacterTokenizer,character,61,80000,80000,1.0,1.0,0.0,4.7498,4.7498,0.0039,0.0459,0.02,True
+BPETokenizer-256,bpe,256,80000,41048,1.9489,1.9489,48.69,7.3367,3.7645,19.4397,4.9504,0.0175,True
+BPETokenizer-512,bpe,512,80000,32601,2.4539,2.4539,59.25,8.3199,3.3905,0.0076,9.6399,0.0172,True
+BPETokenizer-1024,bpe,1024,80000,26388,3.0317,3.0317,67.02,9.2322,3.0452,79.7361,17.4551,0.0157,True

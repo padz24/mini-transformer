@@ -1,0 +1,9 @@
+layer,original_size_bytes,quant_size_bytes,compression_ratio,mae,max_abs_error
+tok_emb.weight,32768,8704,3.76,0.00026,0.000867
+blocks.0.attn.w_q,16384,4352,3.76,0.00024,0.000675
+blocks.0.attn.w_k,8192,2304,3.56,0.000227,0.000709
+blocks.0.attn.w_v,8192,2304,3.56,0.000226,0.000695
+blocks.0.attn.w_o,16384,4352,3.76,0.000251,0.000695
+blocks.0.ffn.w1,32768,8448,3.88,0.000283,0.000849
+blocks.0.ffn.w2,32768,8704,3.76,0.000251,0.000814
+lm_head.weight,32768,8448,3.88,0.00028,0.000762

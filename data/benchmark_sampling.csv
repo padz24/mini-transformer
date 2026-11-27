@@ -1,0 +1,6 @@
+config_id,temperature,top_k,top_p,repetition_penalty,unique_bigrams,diversity_ratio,repetition_ratio,latency_ms_per_token
+greedy_baseline,0.0,-1,1.0,1.0,1,0.0204,0.9796,0.0269
+temp_standard,0.8,-1,1.0,1.0,38,0.7755,0.2245,1.131
+top_p_090,0.8,-1,0.9,1.0,24,0.4898,0.5102,1.2113
+top_p_075_pen_12,0.8,20,0.75,1.2,21,0.4286,0.5714,1.196
+top_p_090_pen_15,0.8,30,0.9,1.5,42,0.8571,0.1429,1.108

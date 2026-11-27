@@ -1,0 +1,5 @@
+max_tokens,generated_tokens,nonstream_total_ms,stream_ttft_ms,stream_total_ms,stream_tokens_per_sec,nonstream_tokens_per_sec,ttft_reduction_pct
+8,8,35.44,26.79,54.07,147.96,225.73,24.4
+16,16,53.35,39.0,91.23,175.39,299.92,26.89
+32,32,76.75,36.67,158.19,202.29,416.95,52.23
+64,64,136.4,29.44,312.7,204.67,469.22,78.42

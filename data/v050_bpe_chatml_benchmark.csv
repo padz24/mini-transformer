@@ -1,0 +1,5 @@
+dialogue_id,char_count,token_count,compression_ratio,encode_time_sec,tokens_per_sec,lossless_roundtrip
+chatml_dialogue_1,212,132,1.61,5.8e-05,2272848.6,True
+chatml_dialogue_2,154,105,1.47,4.7e-05,2241257.5,True
+chatml_dialogue_3,227,135,1.68,5.6e-05,2429961.6,True
+chatml_dialogue_4,165,112,1.47,5.3e-05,2096269.9,True
