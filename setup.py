@@ -2,7 +2,7 @@ from setuptools import setup, find_packages
 
 setup(
     name="mini-transformer",
-    version="1.0.3",
+    version="1.0.4",
     author="Padil",
     description="A lightweight Transformer language model built 100% from scratch in pure NumPy with Sparse Mixture-of-Experts (MoE), Hybrid Mamba Linear State Space Model (SSM), Native SIMD C-Kernel Acceleration, BitNet b1.58 Ternary Quantization, and Continuous In-Flight Batching.",
     long_description=open("README.md", "r", encoding="utf-8").read(),

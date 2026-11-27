@@ -1,6 +1,6 @@
 """
 Mini-Transformer package - Pure NumPy implementation from scratch.
-Version: 1.0.3
+Version: 1.0.4
 """
 
 from mini_transformer.tokenizer import CharacterTokenizer, BPETokenizer
@@ -128,7 +128,7 @@ from mini_transformer.codegen import (
     get_simd_status,
 )
 
-__version__ = "1.0.3"
+__version__ = "1.0.4"
 
 __all__ = [
     "__version__",

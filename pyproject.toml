@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "mini-transformer"
-version = "1.0.3"
+version = "1.0.4"
 description = "A lightweight Transformer language model built 100% from scratch in pure NumPy with Sparse Mixture-of-Experts (MoE), Hybrid Mamba Linear State Space Model (SSM), Native SIMD C-Kernel Acceleration, BitNet b1.58 Ternary Quantization, and Continuous In-Flight Batching."
 readme = "README.md"
 requires-python = ">=3.8"
@@ -31,9 +31,9 @@ dependencies = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/padil/mini-transformer"
-Repository = "https://github.com/padil/mini-transformer"
-Documentation = "https://github.com/padil/mini-transformer#readme"
+Homepage = "https://github.com/padz24/mini-transformer"
+Repository = "https://github.com/padz24/mini-transformer"
+Documentation = "https://github.com/padz24/mini-transformer#readme"
 
 [project.scripts]
 mini-transformer-chat = "mini_transformer.chat:main"
