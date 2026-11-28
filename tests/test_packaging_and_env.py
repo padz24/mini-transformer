@@ -18,7 +18,7 @@ class TestPackagingAndVersion:
         """mini_transformer.__version__ must be '0.5.0' or '0.6.0'."""
         import mini_transformer
         assert hasattr(mini_transformer, "__version__"), "mini_transformer lacks __version__ attribute"
-        assert mini_transformer.__version__ in ("0.5.0", "0.6.0", "0.7.0", "0.8.0", "0.9.0", "1.0.0", "1.0.4", "1.1.0", "1.2.0"), (
+        assert mini_transformer.__version__ in ("0.5.0", "0.6.0", "0.7.0", "0.8.0", "0.9.0", "1.0.0", "1.0.4", "1.1.0", "1.2.0", "1.2.1"), (
             f"Unexpected version: {mini_transformer.__version__}"
         )
 
@@ -36,7 +36,7 @@ class TestPackagingAndVersion:
         """Package distribution metadata must reflect valid mini-transformer version."""
         try:
             dist_version = importlib.metadata.version("mini-transformer")
-            assert dist_version in ("0.5.0", "0.6.0", "0.7.0", "0.8.0", "0.9.0", "1.0.0", "1.0.3", "1.0.4", "1.1.0", "1.2.0"), (
+            assert dist_version in ("0.5.0", "0.6.0", "0.7.0", "0.8.0", "0.9.0", "1.0.0", "1.0.3", "1.0.4", "1.1.0", "1.2.0", "1.2.1"), (
                 f"Distribution metadata version is {dist_version}"
             )
         except importlib.metadata.PackageNotFoundError:

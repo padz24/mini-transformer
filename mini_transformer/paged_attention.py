@@ -10,8 +10,10 @@ Features:
 - Internal Fragmentation Elimination: Reduces unused memory overhead by >85% compared to static buffers.
 """
 
+from __future__ import annotations
+
 from collections import deque
-from typing import Any, Dict, List, Optional, Set, Tuple, Union
+from typing import Any, Dict, List, Optional, Sequence, Set, Tuple, Union
 import numpy as np
 
 

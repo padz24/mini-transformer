@@ -2,7 +2,7 @@ from setuptools import setup, find_packages
 
 setup(
     name="mini-transformer",
-    version="1.2.0",
+    version="1.2.1",
     author="Padil",
     description="A lightweight Transformer language model built 100% from scratch in pure NumPy with DeepSeek-R1 GRPO Reinforcement Learning, Agentic Tool-Use (ReAct), YaRN Long-Context Extension, Multi-Head Latent Attention (MLA), and Tiled FlashAttention-2.",
     long_description=open("README.md", "r", encoding="utf-8").read(),
@@ -16,6 +16,7 @@ setup(
         "console_scripts": [
             "mini-transformer-chat = mini_transformer.chat:main",
             "mini-transformer-server = mini_transformer.server:main",
+            "mini-transformer-serve = mini_transformer.server:main",
         ],
     },
     extras_require={

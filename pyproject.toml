@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "mini-transformer"
-version = "1.2.0"
+version = "1.2.1"
 description = "A lightweight Transformer language model built 100% from scratch in pure NumPy with DeepSeek-R1 GRPO Reinforcement Learning, Agentic Tool-Use (ReAct), YaRN Long-Context Extension, Multi-Head Latent Attention (MLA), and Tiled FlashAttention-2."
 readme = "README.md"
 requires-python = ">=3.8"
@@ -38,6 +38,7 @@ Documentation = "https://github.com/padz24/mini-transformer#readme"
 [project.scripts]
 mini-transformer-chat = "mini_transformer.chat:main"
 mini-transformer-server = "mini_transformer.server:main"
+mini-transformer-serve = "mini_transformer.server:main"
 
 [project.optional-dependencies]
 test = [
