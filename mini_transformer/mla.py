@@ -9,7 +9,7 @@ Adopted from DeepSeek-V2 / DeepSeek-V3:
 """
 
 from dataclasses import dataclass
-from typing import Optional, Tuple
+from typing import Optional, Tuple, Union
 import numpy as np
 
 from mini_transformer.layers import (
