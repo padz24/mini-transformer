@@ -20,8 +20,11 @@ from mini_transformer.loss import CrossEntropyLoss
 from mini_transformer.optimizer import Adam
 
 
-CORPUS_PATH = "/root/mini-transformer/data/input.txt"
-CACHED_VOCAB_PATH = "/root/mini-transformer/data/vocab_bpe.json"
+from pathlib import Path
+
+_DATA_DIR = Path(__file__).resolve().parent.parent / "data"
+CORPUS_PATH = str(_DATA_DIR / "input.txt")
+CACHED_VOCAB_PATH = str(_DATA_DIR / "vocab_bpe.json")
 
 
 @pytest.fixture(scope="module")

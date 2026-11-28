@@ -67,21 +67,43 @@ class TransformerBlock(Module):
             self.ln1 = LayerNorm(d_model)
             self.ln2 = LayerNorm(d_model)
 
-        self.attn = CausalSelfAttention(
-            d_model,
-            n_heads=n_heads,
-            bias=False,
-            init_scale=init_scale,
-            use_rope=use_rope,
-            max_seq_len=max_seq_len,
-            rope_base=rope_base,
-            dropout=dropout,
-            n_kv_heads=n_kv_heads,
-            window_size=self.window_size,
-            sink_tokens=self.sink_tokens,
-        )
-        self.n_kv_heads = self.attn.n_kv_heads
-        self.num_groups = self.attn.num_groups
+        attn_mode = kwargs.get("attention_type", "global")
+        if attn_mode == "mla" or kwargs.get("use_mla"):
+            from mini_transformer.mla import MultiHeadLatentAttention, MLAConfig
+            mla_cfg = kwargs.get("mla_config")
+            if mla_cfg is None:
+                d_c = kwargs.get("d_c", max(16, d_model // 4))
+                d_r = kwargs.get("d_r", max(8, d_model // 8))
+                mla_cfg = MLAConfig(
+                    d_model=d_model,
+                    n_heads=n_heads,
+                    d_c=d_c,
+                    d_r=d_r,
+                    init_scale=init_scale,
+                    max_seq_len=max_seq_len,
+                    rope_base=rope_base,
+                )
+            self.attn = MultiHeadLatentAttention(mla_cfg)
+            self.n_kv_heads = n_heads
+            self.num_groups = 1
+            self.is_mla = True
+        else:
+            self.is_mla = False
+            self.attn = CausalSelfAttention(
+                d_model,
+                n_heads=n_heads,
+                bias=False,
+                init_scale=init_scale,
+                use_rope=use_rope,
+                max_seq_len=max_seq_len,
+                rope_base=rope_base,
+                dropout=dropout,
+                n_kv_heads=n_kv_heads,
+                window_size=self.window_size,
+                sink_tokens=self.sink_tokens,
+            )
+            self.n_kv_heads = self.attn.n_kv_heads
+            self.num_groups = self.attn.num_groups
 
         if self.activation == "swiglu":
             self.ffn = SwiGLU(d_model=d_model, d_ff=d_ff, bias=False, init_scale=init_scale)
@@ -124,9 +146,16 @@ class TransformerBlock(Module):
             self.ln1.cache.clear()
 
         if use_cache:
-            attn_out, next_kv = self.attn.forward(norm1, past_kv=past_kv, use_cache=True, attn_mask=attn_mask, **kwargs)
+            if getattr(self, "is_mla", False):
+                attn_out = self.attn.forward(norm1, cache=past_kv, offset=kwargs.get("offset", 0))
+                next_kv = past_kv
+            else:
+                attn_out, next_kv = self.attn.forward(norm1, past_kv=past_kv, use_cache=True, attn_mask=attn_mask, **kwargs)
         else:
-            attn_out = self.attn.forward(norm1, attn_mask=attn_mask, **kwargs)
+            if getattr(self, "is_mla", False):
+                attn_out = self.attn.forward(norm1, offset=kwargs.get("offset", 0))
+            else:
+                attn_out = self.attn.forward(norm1, attn_mask=attn_mask, **kwargs)
             next_kv = None
 
         X1 = X + attn_out

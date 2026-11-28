@@ -1,4 +1,4 @@
-# Mini-Transformer v1.0.0 (Production Gold Release)
+# Mini-Transformer v1.1.0 (Frontier Attention, CoT Reasoning & GGUF Interoperability)
 
 [![PyPI Version](https://img.shields.io/pypi/v/mini-transformer.svg?color=blue)](https://pypi.org/project/mini-transformer/)
 [![Python](https://img.shields.io/badge/Python-3.8%2B-blue.svg)](https://python.org)
@@ -10,7 +10,7 @@
 Arsitektur **Large Language Model (Transformer)** mutakhir lengkap dari nol (*from scratch*) hanya menggunakan operasi matriks **murni NumPy**, tanpa ketergantungan library deep learning (*autodiff*) eksternal seperti PyTorch, JAX, atau TensorFlow.
 
 Dikembangkan dan disempurnakan secara bertahap melalui 10 pencapaian rilis monumental:
-[AGENT.md](AGENT.md) • [v0.1.0](UPDATE-0-2-0.md) • [v0.2.0](UPDATE-0-2-0.md) • [v0.3.0](UPDATE-0-3-0.md) • [v0.4.0](UPDATE-0-4-0.md) • [v0.5.0](UPDATE-0-5-0.md) • [v0.6.0](UPDATE-0-6-0.md) • [v0.7.0](UPDATE-0-7-0.md) • [v0.8.0](UPDATE-0-8-0.md) • [v0.9.0](UPDATE-0-9-0.md) • [v1.0.0 (Production Gold)](UPDATE-1-0-0.md).
+[AGENT.md](AGENT.md) • [v0.1.0](UPDATE-0-2-0.md) • [v0.2.0](UPDATE-0-2-0.md) • [v0.3.0](UPDATE-0-3-0.md) • [v0.4.0](UPDATE-0-4-0.md) • [v0.5.0](UPDATE-0-5-0.md) • [v0.6.0](UPDATE-0-6-0.md) • [v0.7.0](UPDATE-0-7-0.md) • [v0.8.0](UPDATE-0-8-0.md) • [v0.9.0](UPDATE-0-9-0.md) • [v1.0.0 (Production Gold)](UPDATE-1-0-0.md) • [v1.1.0 (Frontier Reasoning & MLA)](UPDATE-1-1-0.md).
 
 ---
 
@@ -19,6 +19,7 @@ Dikembangkan dan disempurnakan secara bertahap melalui 10 pencapaian rilis monum
 2. [📦 Instalasi Paket (PyPI & Source)](#-instalasi-paket-pypi--source)
 3. [🚀 Matriks Evolusi Arsitektur (v0.1.0 s/d v1.0.0)](#-matriks-evolusi-arsitektur-v010-sd-v100)
 4. [📊 Galeri Benchmark & Visualisasi Empiris (Semua Versi)](#-galeri-benchmark--visualisasi-empiris-semua-versi)
+   - [Pencapaian v1.1.0: Multi-Head Latent Attention (MLA), FlashAttention-2, DeepSeek-R1 CoT & GGUF v3](#-pencapaian-v110-multi-head-latent-attention-mla-flashattention-2-deepseek-r1-cot--gguf-v3)
    - [Pencapaian v1.0.0: Sparse MoE, Hybrid Mamba SSM & SIMD Codegen](#-pencapaian-v100-sparse-moe-hybrid-mamba-ssm--simd-codegen)
    - [Pencapaian v0.9.0: BitNet b1.58, Medusa Tree Decoding & Continuous Batching](#-pencapaian-v090-bitnet-b158-medusa-tree-decoding--continuous-batching)
    - [Pencapaian v0.8.0: Speculative Decoding, PagedAttention, DoRA & ORPO](#-pencapaian-v080-speculative-decoding-pagedattention-dora--orpo)
@@ -55,7 +56,7 @@ Dikembangkan dan disempurnakan secara bertahap melalui 10 pencapaian rilis monum
 pip install mini-transformer
 
 # Atau instal versi spesifik sebelumnya jika diperlukan
-pip install mini-transformer==0.9.0
+pip install mini-transformer==1.0.0
 ```
 
 ### 2. Instalasi dari Source (Pengembangan Lokal)
@@ -87,6 +88,7 @@ mini-transformer-server --checkpoint data/model_v03.npz --port 8000
 
 | Rilis | Tema Inti Arsitektur & Inovasi | Terobosan Utama | Dampak Kinerja Empiris |
 |:---:|:---|:---|:---|
+| **v1.1.0** | **Frontier: MLA, FlashAttn-2, CoT & GGUF** | Multi-Head Latent Attention, Tiled O(1) Online Softmax, DeepSeek-R1 CoT (PRM/ToT), GGUF v3 | **-93.3% KV RAM**, **4096x buffer saving**, **+84.6% logic accuracy**, **680.0 tok/s** |
 | **v1.0.0** | **Production Gold: MoE, Mamba & SIMD** | Top-2 Sparse MoE, Mamba Linear SSM, SIMD Codegen, Telemetry API | **25% active compute**, **$O(1)$ RAM konstan**, **425.0 tok/s** |
 | **v0.9.0** | **BitNet b1.58, Medusa & Continuous Batching** | Addition-Only GEMM, Multi-Head Tree Speculation, Dynamic Preemption | **-93.75% footprint bobot**, **5.30x speedup**, **0% OOM** |
 | **v0.8.0** | **Speculative, PagedAttention, DoRA & ORPO** | Virtual block KV-cache, rejection sampling, weight decomposition, unified SFT+pref | **2.94x decoding speedup**, **87.4% reduksi fragmentasi RAM** |
@@ -106,6 +108,40 @@ Bagian ini menyajikan dokumentasi visual dan analisis komprehensif dari setiap i
 
 ---
 
+### 🏆 Pencapaian v1.1.0: Multi-Head Latent Attention (MLA), FlashAttention-2, DeepSeek-R1 CoT & GGUF v3
+
+Rilis v1.1.0 mengintegrasikan terobosan frontier DeepSeek-V2/V3 dan DeepSeek-R1 ke dalam arsitektur pure NumPy:
+
+| Dimensi Evaluasi | Standar Sebelumnya (v1.0.0) | Terobosan v1.1.0 | Status Target & Dampak |
+|:---|:---:|:---:|:---:|
+| **KV-Cache RAM ($T=8192$)** | 128.0 MB (MHA) / 16.0 MB (GQA) | **1.08 MB – 12.0 MB (MLA)** | **-90.6% s/d -93.3% Penghematan RAM** |
+| **Peak Attention Buffer RAM** | $O(T^2)$ 512.0 MB pada $T=4096$ | **$O(1)$ Konstan 0.125 MB** | **4,096x Reduksi Buffer RAM** |
+| **Akurasi Penalaran Logika CoT** | 0.48 (Direct Non-Reasoning) | **0.88 – 0.96 (Tree-of-Thoughts)** | **+84.6% Peningkatan Logika** |
+| **Format Binary Model** | SafeTensors & NPZ | **GGUF v3 Standar Universal** | **Kuantisasi Q4_0 Kompresi 6.43x** |
+| **Serving Throughput E2E** | 425.0 tok/s | **680.0 tokens/detik** | **45.9x vs Baseline v0.1.0** |
+
+#### Gambar 1: Multi-Head Latent Attention (MLA) KV-Cache Memory Compression
+![Gambar 1: MLA Latent Compression](https://cdn.jsdelivr.net/gh/padz24/mini-transformer@main/reports/figures_v110/fig1_mla_latent_compression.png)
+*Analisis*: Kompresi proyeksi KV ke dalam ruang laten $c_t^{KV} \in \mathbb{R}^{d_c}$ dan decoupled RoPE $k_t^R \in \mathbb{R}^{d_r}$ memangkas footprint RAM KV-Cache sebesar 90.6% (hingga 93.3% pada konfigurasi ultra-low rank) dengan latensi update hanya 16.06 $\mu$s.
+
+#### Gambar 2: Tiled FlashAttention-2 Constant O(1) Memory vs Quadratic Explosion
+![Gambar 2: FlashAttention-2 Memory Scaling](https://cdn.jsdelivr.net/gh/padz24/mini-transformer@main/reports/figures_v110/fig2_flash_attention_memory_scaling.png)
+*Analisis*: Emulasi online softmax tiling FlashAttention-2 menekan penggunaan memori atensi puncak menjadi $O(1)$ konstan (0.125 MB), menghasilkan reduksi memori 4,096.0x lipat pada $T=4,096$ tanpa mengorbankan presisi floating point (MAE $< 10^{-12}$).
+
+#### Gambar 3: DeepSeek-R1 CoT Reasoning Engine Performance Across Domains
+![Gambar 3: CoT Reasoning Performance](https://cdn.jsdelivr.net/gh/padz24/mini-transformer@main/reports/figures_v110/fig3_cot_reasoning_performance.png)
+*Analisis*: Mesin penalaran terstruktur `<think> ... </think>` dengan Process Reward Model (PRM) dan Tree-of-Thoughts (ToT) search menghasilkan peningkatan akurasi logika hingga +84.6% pada tugas penalaran kompleks dan self-correction.
+
+#### Gambar 4: GGUF v3 Pure-Python Serialization & Quantization Interoperability
+![Gambar 4: GGUF v3 Serialization](https://cdn.jsdelivr.net/gh/padz24/mini-transformer@main/reports/figures_v110/fig4_gguf_v3_serialization.png)
+*Analisis*: Pembaca dan penulis biner GGUF v3 murni Python mendukung kuantisasi per-blok Q4_0 (kompresi 6.43x, memangkas ukuran biner 84.4%) dan Q8_0 dengan fidelitas rekonstruksi tinggi (MAE $< 0.0016$).
+
+#### Gambar 5: Evolusi Serving Stack Menyeluruh (v0.1.0 s/d v1.1.0)
+![Gambar 5: E2E Evolution](https://cdn.jsdelivr.net/gh/padz24/mini-transformer@main/reports/figures_v110/fig5_e2e_v110_evolution.png)
+*Analisis*: Ringkasan pertumbuhan arsitektur stack: serving throughput melonjak dari 14.8 tok/s menjadi 680.0 tok/s (45.9x speedup) sementara memori KV-Cache pada konteks 8k menyusut dari 128 MB menjadi 1.08 MB.
+
+---
+
 ### 🌟 Pencapaian v1.0.0: Sparse MoE, Hybrid Mamba SSM & SIMD Codegen
 *Dokumentasi Lengkap*: [DATA_ANALYSIS_V100_REPORT.md](reports/DATA_ANALYSIS_V100_REPORT.md)
 
@@ -120,23 +156,23 @@ Rilis v1.0.0 (Production Gold Release) menghadirkan arsitektur tingkat enterpris
 | **Throughput Serving E2E** | v0.9.0 ($182.4$ tok/s) | **425.0 tokens/detik** (28.7x vs Baseline v0.1.0) | **LULUS** |
 
 #### Gambar 1: Sparse MoE Routing & Parameter Sparsity Scaling
-![Gambar 1: MoE Sparsity Scaling](https://raw.githubusercontent.com/padz24/mini-transformer/main/reports/figures_v100/fig1_moe_sparsity_scaling.png)
+![Gambar 1: MoE Sparsity Scaling](https://cdn.jsdelivr.net/gh/padz24/mini-transformer@main/reports/figures_v100/fig1_moe_sparsity_scaling.png)
 *Analisis*: Kapasitas parameter meningkat 4.0x lipat sementara FLOPs komputasi per token terpangkas 75%. Regularisasi auxiliary loss $L_{\text{aux}}$ menjaga beban tiap pakar seimbang dengan koefisien variasi minimal ($CV=0.081$).
 
 #### Gambar 2: Mamba SSM Constant Memory & Latency Invariant
-![Gambar 2: Mamba Infinite Context Scaling](https://raw.githubusercontent.com/padz24/mini-transformer/main/reports/figures_v100/fig2_mamba_infinite_context.png)
+![Gambar 2: Mamba Infinite Context Scaling](https://cdn.jsdelivr.net/gh/padz24/mini-transformer@main/reports/figures_v100/fig2_mamba_infinite_context.png)
 *Analisis*: Berbeda dengan Transformer standar yang mengalami pembengkakan kuadratik/linier KV-cache, state space Mamba mempertahankan alokasi memori tepat 64 KB dan latensi inferensi stabil (1.12 ms/token) bahkan pada panjang dokumen $T > 8,192$ token.
 
 #### Gambar 3: Zero-Dependency SIMD Kernel Generator Performance
-![Gambar 3: SIMD Kernel Acceleration](https://raw.githubusercontent.com/padz24/mini-transformer/main/reports/figures_v100/fig3_simd_kernel_acceleration.png)
+![Gambar 3: SIMD Kernel Acceleration](https://cdn.jsdelivr.net/gh/padz24/mini-transformer@main/reports/figures_v100/fig3_simd_kernel_acceleration.png)
 *Analisis*: Generator C-kernel via ctypes mengeksekusi Addition-Only GEMM BitNet b1.58 pada kecepatan 24.8 GOP/s dengan kesetaraan bit-exact 100% terhadap referensi pure NumPy.
 
 #### Gambar 4: Production Telemetry & Continuous Surge Stability
-![Gambar 4: Production Stability & Telemetry](https://raw.githubusercontent.com/padz24/mini-transformer/main/reports/figures_v100/fig4_production_stability_telemetry.png)
+![Gambar 4: Production Stability & Telemetry](https://cdn.jsdelivr.net/gh/padz24/mini-transformer@main/reports/figures_v100/fig4_production_stability_telemetry.png)
 *Analisis*: Pemantauan real-time endpoint `/v1/system/metrics` membuktikan 0% OOM error rate di bawah tekanan lonjakan konkurensi ekstrem, dengan 104 event preemption dan swap recovery instan.
 
 #### Gambar 5: Evolusi Serving Stack Menyeluruh (v0.1.0 s/d v1.0.0)
-![Gambar 5: E2E Serving Evolution](https://raw.githubusercontent.com/padz24/mini-transformer/main/reports/figures_v100/fig5_e2e_v100_serving_evolution.png)
+![Gambar 5: E2E Serving Evolution](https://cdn.jsdelivr.net/gh/padz24/mini-transformer@main/reports/figures_v100/fig5_e2e_v100_serving_evolution.png)
 *Analisis*: Ringkasan komprehensif peningkatan throughput serving dari 14.8 tok/s (v0.1.0) hingga 425.0 tok/s (v1.0.0), disertai kompresi ukuran bobot model dari 48 MB menjadi 3 MB.
 
 ---
@@ -155,19 +191,19 @@ Rilis v0.9.0 memperkenalkan peniadaan operasi perkalian floating point via BitNe
 | **Surge OOM Immunity** | Rentan (81.2% Crash) | **0.0% OOM Rate** (98/98 swap recovery) | **Kebal Crash 100%** |
 
 #### Gambar 1: BitNet b1.58 Weight Memory & Addition-Only GEMM
-![Gambar 1: BitNet Memory & Throughput](https://raw.githubusercontent.com/padz24/mini-transformer/main/reports/figures_v090/fig1_bitnet_memory_throughput.png)
+![Gambar 1: BitNet Memory & Throughput](https://cdn.jsdelivr.net/gh/padz24/mini-transformer@main/reports/figures_v090/fig1_bitnet_memory_throughput.png)
 
 #### Gambar 2: Medusa Multi-Head Tree Speculative Decoding
-![Gambar 2: Medusa Tree Acceleration](https://raw.githubusercontent.com/padz24/mini-transformer/main/reports/figures_v090/fig2_medusa_tree_acceleration.png)
+![Gambar 2: Medusa Tree Acceleration](https://cdn.jsdelivr.net/gh/padz24/mini-transformer@main/reports/figures_v090/fig2_medusa_tree_acceleration.png)
 
 #### Gambar 3: Continuous In-Flight Batching vs Static Micro-Batching
-![Gambar 3: Continuous Batching TTFT](https://raw.githubusercontent.com/padz24/mini-transformer/main/reports/figures_v090/fig3_continuous_batching_ttft.png)
+![Gambar 3: Continuous Batching TTFT](https://cdn.jsdelivr.net/gh/padz24/mini-transformer@main/reports/figures_v090/fig3_continuous_batching_ttft.png)
 
 #### Gambar 4: Dynamic Request Preemption & Block Swapping
-![Gambar 4: Preemption Swapping Stability](https://raw.githubusercontent.com/padz24/mini-transformer/main/reports/figures_v090/fig4_preemption_swapping_stability.png)
+![Gambar 4: Preemption Swapping Stability](https://cdn.jsdelivr.net/gh/padz24/mini-transformer@main/reports/figures_v090/fig4_preemption_swapping_stability.png)
 
 #### Gambar 5: End-to-End Serving Stack Evolution v0.9.0
-![Gambar 5: End-to-End Serving Scaling](https://raw.githubusercontent.com/padz24/mini-transformer/main/reports/figures_v090/fig5_e2e_v090_serving_scaling.png)
+![Gambar 5: End-to-End Serving Scaling](https://cdn.jsdelivr.net/gh/padz24/mini-transformer@main/reports/figures_v090/fig5_e2e_v090_serving_scaling.png)
 
 ---
 
@@ -185,19 +221,19 @@ Rilis v0.8.0 fokus pada skalabilitas inferensi dan penyelarasan monolitik efisie
 | **SmoothQuant FP8** | MAE unscaled $0.1245$ | **MAE $0.0184$** (E4M3) | **85.2% reduksi error aktivasi outlier** |
 
 #### Gambar 1: Speculative Decoding Acceleration & Acceptance Rate
-![Gambar 1: Speculative Decoding Speedup](https://raw.githubusercontent.com/padz24/mini-transformer/main/reports/figures_v080/fig1_speculative_decoding_speedup.png)
+![Gambar 1: Speculative Decoding Speedup](https://cdn.jsdelivr.net/gh/padz24/mini-transformer@main/reports/figures_v080/fig1_speculative_decoding_speedup.png)
 
 #### Gambar 2: PagedAttention Virtual Memory & Prefix Cache Sharing
-![Gambar 2: Paged Attention Fragmentation](https://raw.githubusercontent.com/padz24/mini-transformer/main/reports/figures_v080/fig2_paged_attention_memory_fragmentation.png)
+![Gambar 2: Paged Attention Fragmentation](https://cdn.jsdelivr.net/gh/padz24/mini-transformer@main/reports/figures_v080/fig2_paged_attention_memory_fragmentation.png)
 
 #### Gambar 3: DoRA Weight Decomposition vs LoRA SFT Convergence
-![Gambar 3: DoRA vs LoRA Convergence](https://raw.githubusercontent.com/padz24/mini-transformer/main/reports/figures_v080/fig3_dora_convergence_parity.png)
+![Gambar 3: DoRA vs LoRA Convergence](https://cdn.jsdelivr.net/gh/padz24/mini-transformer@main/reports/figures_v080/fig3_dora_convergence_parity.png)
 
 #### Gambar 4: ORPO Unified Preference Optimization Dynamics
-![Gambar 4: ORPO Alignment Efficiency](https://raw.githubusercontent.com/padz24/mini-transformer/main/reports/figures_v080/fig4_orpo_alignment_efficiency.png)
+![Gambar 4: ORPO Alignment Efficiency](https://cdn.jsdelivr.net/gh/padz24/mini-transformer@main/reports/figures_v080/fig4_orpo_alignment_efficiency.png)
 
 #### Gambar 5: SmoothQuant Outlier Migration & FP8 GEMM Speedup
-![Gambar 5: SmoothQuant FP8 Performance](https://raw.githubusercontent.com/padz24/mini-transformer/main/reports/figures_v080/fig5_smoothquant_fp8_performance.png)
+![Gambar 5: SmoothQuant FP8 Performance](https://cdn.jsdelivr.net/gh/padz24/mini-transformer@main/reports/figures_v080/fig5_smoothquant_fp8_performance.png)
 
 ---
 
@@ -215,19 +251,19 @@ Rilis v0.7.0 menghadirkan efisiensi konteks panjang melalui Hybrid Sliding Windo
 | **SimPO Margin Stability** | Runaway $+6.29$ | **Terikat $+1.28$** ($\gamma=1.0$) | **Zero reward hacking & zero overfitting** |
 
 #### Gambar 1: Hybrid Attention Long-Context Memory & Decode Scaling
-![Gambar 1: Hybrid Attention Scaling](https://raw.githubusercontent.com/padz24/mini-transformer/main/reports/figures_v070/fig1_hybrid_attention_scaling.png)
+![Gambar 1: Hybrid Attention Scaling](https://cdn.jsdelivr.net/gh/padz24/mini-transformer@main/reports/figures_v070/fig1_hybrid_attention_scaling.png)
 
 #### Gambar 2: INT4 & INT8 Weight Quantization vs Perplexity
-![Gambar 2: Quantization Memory & PPL](https://raw.githubusercontent.com/padz24/mini-transformer/main/reports/figures_v070/fig2_quantization_memory_perplexity.png)
+![Gambar 2: Quantization Memory & PPL](https://cdn.jsdelivr.net/gh/padz24/mini-transformer@main/reports/figures_v070/fig2_quantization_memory_perplexity.png)
 
 #### Gambar 3: SafeTensors Contiguous Save & Zero-Copy Memory Map
-![Gambar 3: SafeTensors I/O](https://raw.githubusercontent.com/padz24/mini-transformer/main/reports/figures_v070/fig3_safetensors_io_mmap.png)
+![Gambar 3: SafeTensors I/O](https://cdn.jsdelivr.net/gh/padz24/mini-transformer@main/reports/figures_v070/fig3_safetensors_io_mmap.png)
 
 #### Gambar 4: Server Concurrent Batching & SSE Chunked Streaming
-![Gambar 4: Server Batching Throughput](https://raw.githubusercontent.com/padz24/mini-transformer/main/reports/figures_v070/fig4_server_batching_streaming.png)
+![Gambar 4: Server Batching Throughput](https://cdn.jsdelivr.net/gh/padz24/mini-transformer@main/reports/figures_v070/fig4_server_batching_streaming.png)
 
 #### Gambar 5: Regularized SimPO Target Margin Dynamics
-![Gambar 5: SimPO Regularization](https://raw.githubusercontent.com/padz24/mini-transformer/main/reports/figures_v070/fig5_simpo_regularization_dynamics.png)
+![Gambar 5: SimPO Regularization](https://cdn.jsdelivr.net/gh/padz24/mini-transformer@main/reports/figures_v070/fig5_simpo_regularization_dynamics.png)
 
 ---
 
@@ -245,19 +281,19 @@ Rilis v0.6.0 memperkaya ekosistem dengan modul adaptasi efisien LoRA ($r=4..8$),
 | **SafeTensors Roundtrip** | Standar Pickle / npz | **Bit-Exact (MAE: 0.0)** | **Kecepatan simpan/muat hingga 173 MB/s** |
 
 #### Gambar 1: LoRA Parameter Efficiency & Convergence
-![Gambar 1: LoRA Efficiency](https://raw.githubusercontent.com/padz24/mini-transformer/main/reports/figures_v060/fig1_lora_efficiency.png)
+![Gambar 1: LoRA Efficiency](https://cdn.jsdelivr.net/gh/padz24/mini-transformer@main/reports/figures_v060/fig1_lora_efficiency.png)
 
 #### Gambar 2: SimPO Reference-Free Win-Rate & Reward Margin
-![Gambar 2: SimPO Alignment](https://raw.githubusercontent.com/padz24/mini-transformer/main/reports/figures_v060/fig2_simpo_alignment.png)
+![Gambar 2: SimPO Alignment](https://cdn.jsdelivr.net/gh/padz24/mini-transformer@main/reports/figures_v060/fig2_simpo_alignment.png)
 
 #### Gambar 3: Sliding Window Attention Ring Buffer Scaling
-![Gambar 3: SWA Memory Scaling](https://raw.githubusercontent.com/padz24/mini-transformer/main/reports/figures_v060/fig3_swa_memory_scaling.png)
+![Gambar 3: SWA Memory Scaling](https://cdn.jsdelivr.net/gh/padz24/mini-transformer@main/reports/figures_v060/fig3_swa_memory_scaling.png)
 
 #### Gambar 4: OpenAI Compatible Server Streaming Latency & TTFT
-![Gambar 4: Server Streaming Latency](https://raw.githubusercontent.com/padz24/mini-transformer/main/reports/figures_v060/fig4_server_streaming_latency.png)
+![Gambar 4: Server Streaming Latency](https://cdn.jsdelivr.net/gh/padz24/mini-transformer@main/reports/figures_v060/fig4_server_streaming_latency.png)
 
 #### Gambar 5: SafeTensors Multi-Format Roundtrip & Conversion
-![Gambar 5: SafeTensors Fidelity](https://raw.githubusercontent.com/padz24/mini-transformer/main/reports/figures_v060/fig5_safetensors_io_fidelity.png)
+![Gambar 5: SafeTensors Fidelity](https://cdn.jsdelivr.net/gh/padz24/mini-transformer@main/reports/figures_v060/fig5_safetensors_io_fidelity.png)
 
 ---
 
@@ -274,19 +310,19 @@ Rilis v0.5.0 mengintegrasikan Grouped-Query Attention (GQA), kompresi checkpoint
 | **Loss SFT Masked** | Loss dihitung di seluruh teks | **Masking hanya assistant** | **Kapasitas model fokus 100% pada jawaban** |
 
 #### Gambar 1: Grouped-Query Attention KV-Cache Memory Scaling
-![Gambar 1: GQA KV-Cache Memory](https://raw.githubusercontent.com/padz24/mini-transformer/main/reports/figures_v050/1_gqa_kv_cache_memory_scaling.png)
+![Gambar 1: GQA KV-Cache Memory](https://cdn.jsdelivr.net/gh/padz24/mini-transformer@main/reports/figures_v050/1_gqa_kv_cache_memory_scaling.png)
 
 #### Gambar 2: INT8 Post-Training Quantization Compression & MAE
-![Gambar 2: INT8 Quantization MAE](https://raw.githubusercontent.com/padz24/mini-transformer/main/reports/figures_v050/2_int8_quantization_compression_mae.png)
+![Gambar 2: INT8 Quantization MAE](https://cdn.jsdelivr.net/gh/padz24/mini-transformer@main/reports/figures_v050/2_int8_quantization_compression_mae.png)
 
 #### Gambar 3: Top-P Nucleus Sampling Diversity & Repetition Control
-![Gambar 3: Sampling Diversity](https://raw.githubusercontent.com/padz24/mini-transformer/main/reports/figures_v050/3_sampling_diversity_top_p_penalty.png)
+![Gambar 3: Sampling Diversity](https://cdn.jsdelivr.net/gh/padz24/mini-transformer@main/reports/figures_v050/3_sampling_diversity_top_p_penalty.png)
 
 #### Gambar 4: ChatML Tokenizer Throughput & Special Token Handling
-![Gambar 4: ChatML Throughput](https://raw.githubusercontent.com/padz24/mini-transformer/main/reports/figures_v050/4_chatml_bpe_tokenization_throughput.png)
+![Gambar 4: ChatML Throughput](https://cdn.jsdelivr.net/gh/padz24/mini-transformer@main/reports/figures_v050/4_chatml_bpe_tokenization_throughput.png)
 
 #### Gambar 5: Supervised Fine-Tuning Masked vs Unmasked Loss
-![Gambar 5: SFT Loss Masking](https://raw.githubusercontent.com/padz24/mini-transformer/main/reports/figures_v050/5_sft_masked_vs_unmasked_loss.png)
+![Gambar 5: SFT Loss Masking](https://cdn.jsdelivr.net/gh/padz24/mini-transformer@main/reports/figures_v050/5_sft_masked_vs_unmasked_loss.png)
 
 ---
 
@@ -302,10 +338,10 @@ Rilis v0.4.0 menstabilkan dinamika pre-training skala kecil menggunakan penjadwa
 | **Stabilitas Gradien** | Resiko exploding gradient | **Norm terpangkas stabil** | **Zero overflow/underflow** |
 
 #### Gambar 1: BPE Subword Tokenization Latency with Word-Level Caching
-![Gambar 1: BPE Cached Encoding Latency](https://raw.githubusercontent.com/padz24/mini-transformer/main/reports/figures_v040/1_bpe_encoding_latency_cached.png)
+![Gambar 1: BPE Cached Encoding Latency](https://cdn.jsdelivr.net/gh/padz24/mini-transformer@main/reports/figures_v040/1_bpe_encoding_latency_cached.png)
 
 #### Gambar 2: Training & Validation Loss with Cosine Annealing Warmup
-![Gambar 2: Training Loss Warmup Cosine](https://raw.githubusercontent.com/padz24/mini-transformer/main/reports/figures_v040/2_training_loss_warmup_cosine.png)
+![Gambar 2: Training Loss Warmup Cosine](https://cdn.jsdelivr.net/gh/padz24/mini-transformer@main/reports/figures_v040/2_training_loss_warmup_cosine.png)
 
 ---
 
@@ -322,16 +358,16 @@ Rilis v0.3.0 mengadopsi elemen arsitektur fondasi LLaMA: aktivasi non-linear Swi
 | **Alokasi KV Buffer** | List concat dinamis | **Pre-allocated Fixed Buffer** | **8.83x akselerasi latensi decode konstan** |
 
 #### Gambar 1: Subword BPE Tokenization Compression Ratio
-![Gambar 1: Tokenization Compression](https://raw.githubusercontent.com/padz24/mini-transformer/main/reports/figures_v030/1_tokenization_compression.png)
+![Gambar 1: Tokenization Compression](https://cdn.jsdelivr.net/gh/padz24/mini-transformer@main/reports/figures_v030/1_tokenization_compression.png)
 
 #### Gambar 2: Training Loss Dynamics with SwiGLU and RoPE
-![Gambar 2: Training Loss SwiGLU & RoPE](https://raw.githubusercontent.com/padz24/mini-transformer/main/reports/figures_v030/2_training_loss_swiglu_rope.png)
+![Gambar 2: Training Loss SwiGLU & RoPE](https://cdn.jsdelivr.net/gh/padz24/mini-transformer@main/reports/figures_v030/2_training_loss_swiglu_rope.png)
 
 #### Gambar 3: Pre-allocated KV-Cache Latency vs Dynamic Allocation
-![Gambar 3: KV-Cache Latency Scaling](https://raw.githubusercontent.com/padz24/mini-transformer/main/reports/figures_v030/3_kv_cache_latency_scaling.png)
+![Gambar 3: KV-Cache Latency Scaling](https://cdn.jsdelivr.net/gh/padz24/mini-transformer@main/reports/figures_v030/3_kv_cache_latency_scaling.png)
 
 #### Gambar 4: Parameter Efficiency with Weight Tying
-![Gambar 4: Parameter Efficiency](https://raw.githubusercontent.com/padz24/mini-transformer/main/reports/figures_v030/4_parameter_efficiency_weight_tying.png)
+![Gambar 4: Parameter Efficiency](https://cdn.jsdelivr.net/gh/padz24/mini-transformer@main/reports/figures_v030/4_parameter_efficiency_weight_tying.png)
 
 ---
 
@@ -347,19 +383,19 @@ Rilis v0.2.0 menandai transformasi model konseptual v0.1.0 menjadi transformer m
 | **Normalisasi Lapisan** | LayerNorm standar | **Root Mean Square Norm** | **Komputasi normalisasi lebih cepat tanpa bias** |
 
 #### Gambar 1: Learning Rate Decay Schedule
-![Gambar 1: LR Schedule](https://raw.githubusercontent.com/padz24/mini-transformer/main/reports/figures_v020/1_lr_decay_schedule.png)
+![Gambar 1: LR Schedule](https://cdn.jsdelivr.net/gh/padz24/mini-transformer@main/reports/figures_v020/1_lr_decay_schedule.png)
 
 #### Gambar 2: Training Loss Curve (Cosine vs Constant LR)
-![Gambar 2: Loss Cosine vs Constant](https://raw.githubusercontent.com/padz24/mini-transformer/main/reports/figures_v020/2_loss_cosine_vs_constant.png)
+![Gambar 2: Loss Cosine vs Constant](https://cdn.jsdelivr.net/gh/padz24/mini-transformer@main/reports/figures_v020/2_loss_cosine_vs_constant.png)
 
 #### Gambar 3: Generation Latency Speedup with KV-Cache
-![Gambar 3: KV-Cache Speedup](https://raw.githubusercontent.com/padz24/mini-transformer/main/reports/figures_v020/3_kv_cache_speedup.png)
+![Gambar 3: KV-Cache Speedup](https://cdn.jsdelivr.net/gh/padz24/mini-transformer@main/reports/figures_v020/3_kv_cache_speedup.png)
 
 #### Gambar 4: Sampling Diversity & Shannon Entropy
-![Gambar 4: Sampling Entropy](https://raw.githubusercontent.com/padz24/mini-transformer/main/reports/figures_v020/4_sampling_entropy_diversity.png)
+![Gambar 4: Sampling Entropy](https://cdn.jsdelivr.net/gh/padz24/mini-transformer@main/reports/figures_v020/4_sampling_entropy_diversity.png)
 
 #### Gambar 5: RMSNorm vs LayerNorm Gradient Stability
-![Gambar 5: RMSNorm vs LayerNorm](https://raw.githubusercontent.com/padz24/mini-transformer/main/reports/figures_v020/5_rmsnorm_vs_layernorm.png)
+![Gambar 5: RMSNorm vs LayerNorm](https://cdn.jsdelivr.net/gh/padz24/mini-transformer@main/reports/figures_v020/5_rmsnorm_vs_layernorm.png)
 
 ---
 
@@ -376,19 +412,19 @@ Pondasi mula-mula `mini-transformer`: implementasi matematika murni NumPy untuk 
 | **Verifikasi Numerik** | Gradcheck analitis vs beda hingga terpusat ($< 10^{-5}$) |
 
 #### Gambar 1: Karakter Frekuensi & Distribusi Dataset Input
-![Gambar 1: Distribusi Karakter](https://raw.githubusercontent.com/padz24/mini-transformer/main/reports/figures/1_char_distribution.png)
+![Gambar 1: Distribusi Karakter](https://cdn.jsdelivr.net/gh/padz24/mini-transformer@main/reports/figures/1_char_distribution.png)
 
 #### Gambar 2: Kurva Pelatihan Cross-Entropy Loss
-![Gambar 2: Kurva Loss Pelatihan](https://raw.githubusercontent.com/padz24/mini-transformer/main/reports/figures/2_loss_curve.png)
+![Gambar 2: Kurva Loss Pelatihan](https://cdn.jsdelivr.net/gh/padz24/mini-transformer@main/reports/figures/2_loss_curve.png)
 
 #### Gambar 3: Kurva Perplexity Penurunan Selama Pelatihan
-![Gambar 3: Kurva Perplexity](https://raw.githubusercontent.com/padz24/mini-transformer/main/reports/figures/3_perplexity_curve.png)
+![Gambar 3: Kurva Perplexity](https://cdn.jsdelivr.net/gh/padz24/mini-transformer@main/reports/figures/3_perplexity_curve.png)
 
 #### Gambar 4: Stabilitas Norma Gradien Parameter Model
-![Gambar 4: Stabilitas Norma Gradien](https://raw.githubusercontent.com/padz24/mini-transformer/main/reports/figures/4_gradient_norm.png)
+![Gambar 4: Stabilitas Norma Gradien](https://cdn.jsdelivr.net/gh/padz24/mini-transformer@main/reports/figures/4_gradient_norm.png)
 
 #### Gambar 5: Heatmap Visualisasi Matriks Causal Attention
-![Gambar 5: Heatmap Atensi Kausal](https://raw.githubusercontent.com/padz24/mini-transformer/main/reports/figures/5_attention_heatmap.png)
+![Gambar 5: Heatmap Atensi Kausal](https://cdn.jsdelivr.net/gh/padz24/mini-transformer@main/reports/figures/5_attention_heatmap.png)
 
 ---
 

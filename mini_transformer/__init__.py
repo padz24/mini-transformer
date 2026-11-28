@@ -127,8 +127,26 @@ from mini_transformer.codegen import (
     fast_paged_gather,
     get_simd_status,
 )
+from mini_transformer.mla import (
+    MLAConfig,
+    LatentKVCache,
+    MultiHeadLatentAttention,
+)
+from mini_transformer.flash_attention import (
+    FlashAttention2Config,
+    FlashAttention2,
+    flash_attention_2_forward,
+    flash_attention_2_backward,
+)
+from mini_transformer.reasoning import (
+    ThinkingBudgetConfig,
+    ProcessRewardModel,
+    TreeOfThoughtsSearch,
+    BestOfNReasoning,
+    CoTReasoningEngine,
+)
 
-__version__ = "1.0.4"
+__version__ = "1.1.0"
 
 __all__ = [
     "__version__",
@@ -227,4 +245,16 @@ __all__ = [
     "fast_bitnet_gemm",
     "fast_paged_gather",
     "get_simd_status",
+    "MLAConfig",
+    "LatentKVCache",
+    "MultiHeadLatentAttention",
+    "FlashAttention2Config",
+    "FlashAttention2",
+    "flash_attention_2_forward",
+    "flash_attention_2_backward",
+    "ThinkingBudgetConfig",
+    "ProcessRewardModel",
+    "TreeOfThoughtsSearch",
+    "BestOfNReasoning",
+    "CoTReasoningEngine",
 ]

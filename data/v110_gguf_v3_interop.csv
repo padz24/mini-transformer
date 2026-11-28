@@ -1,0 +1,5 @@
+quant_type,file_size_kb,save_time_ms,load_time_ms,reconstruction_mae,compression_ratio
+F32,472.19,13.06,83.43,0.0,1.0
+F16,237.44,8.24,93.11,3e-06,1.99
+Q8_0,131.44,28.77,89.68,8.8e-05,3.59
+Q4_0,73.44,28.1,88.3,0.0016,6.43

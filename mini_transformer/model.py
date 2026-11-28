@@ -183,6 +183,10 @@ class MiniTransformer(Module):
                 layer_sink = self.sink_tokens
                 layer_type = "swa+sink" if self.sink_tokens > 0 else "swa"
             self.layer_attention_types.append(layer_type)
+            if kwargs.get("attention_type") == "mla" or kwargs.get("use_mla"):
+                block_attn_type = "mla"
+            else:
+                block_attn_type = layer_type
             self.blocks.append(
                 TransformerBlock(
                     d_model=d_model,
@@ -198,6 +202,11 @@ class MiniTransformer(Module):
                     n_kv_heads=self.n_kv_heads,
                     window_size=layer_window,
                     sink_tokens=layer_sink,
+                    attention_type=block_attn_type,
+                    mla_config=kwargs.get("mla_config"),
+                    d_c=kwargs.get("d_c"),
+                    d_r=kwargs.get("d_r"),
+                    use_flash_attn=kwargs.get("use_flash_attn", False),
                 )
             )
 

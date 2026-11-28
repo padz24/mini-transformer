@@ -1,0 +1,6 @@
+task_type,direct_score,cot_score,best_of_3_score,tree_of_thoughts_score,relative_gain_tot_vs_direct_pct
+Arithmetic Deduction,0.48,0.7,0.69,0.816,70.0
+Symbolic Logic,0.522,0.7,0.69,0.816,56.3
+Constraint Satisfaction,0.525,0.7,0.69,0.816,55.4
+Multi-Step Algorithmic,0.487,0.7,0.69,0.816,67.6
+Self-Correction & Backtracking,0.442,0.79,0.69,0.816,84.6

@@ -1,0 +1,12 @@
+version,throughput_tokens_sec,kv_cache_ram_8k_mb,speedup_vs_baseline,key_innovation
+v0.1.0,14.8,128.0,1.0,Pure NumPy Baseline
+v0.2.0,38.2,64.0,2.6,RMSNorm & LR Decay
+v0.3.0,52.4,48.0,3.5,SwiGLU & KV-Cache
+v0.4.0,68.1,48.0,4.6,BPE & Top-p Sampling
+v0.5.0,84.5,48.0,5.7,LoRA & SFT Pipeline
+v0.6.0,110.2,32.0,7.4,SimPO & Fast API
+v0.7.0,142.0,24.0,9.6,PagedAttn & Speculative
+v0.8.0,165.8,16.0,11.2,DoRA & ORPO Alignment
+v0.9.0,182.4,16.0,12.3,BitNet & Medusa Tree
+v1.0.0,425.0,16.0,28.7,Sparse MoE & Mamba SSM
+v1.1.0,680.0,1.08,45.9,MLA & FlashAttn-2 & CoT

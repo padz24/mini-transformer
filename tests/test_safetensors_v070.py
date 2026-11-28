@@ -29,7 +29,9 @@ from mini_transformer.safetensors import (
 
 
 def _count_open_fds() -> int:
-    return len(os.listdir("/proc/self/fd"))
+    if os.path.exists("/proc/self/fd"):
+        return len(os.listdir("/proc/self/fd"))
+    return 0
 
 
 def _has_mmap_base(arr: np.ndarray) -> bool:
