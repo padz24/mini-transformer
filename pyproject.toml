@@ -4,15 +4,15 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "mini-transformer"
-version = "1.1.0"
-description = "A lightweight Transformer language model built 100% from scratch in pure NumPy with Multi-Head Latent Attention (MLA), Tiled FlashAttention-2, DeepSeek-R1 CoT Reasoning Engine, GGUF v3 Serialization, Sparse MoE, and Mamba SSM."
+version = "1.2.0"
+description = "A lightweight Transformer language model built 100% from scratch in pure NumPy with DeepSeek-R1 GRPO Reinforcement Learning, Agentic Tool-Use (ReAct), YaRN Long-Context Extension, Multi-Head Latent Attention (MLA), and Tiled FlashAttention-2."
 readme = "README.md"
 requires-python = ">=3.8"
 license = "MIT"
 authors = [
     {name = "Padil"}
 ]
-keywords = ["transformer", "llm", "numpy", "deep-learning", "from-scratch", "nlp", "attention", "mla", "flashattention", "deepseek-r1", "cot", "gguf", "moe", "mamba", "bitnet"]
+keywords = ["transformer", "llm", "numpy", "deep-learning", "from-scratch", "nlp", "attention", "grpo", "reinforcement-learning", "react", "agent", "tool-use", "yarn", "mla", "flashattention"]
 classifiers = [
     "Development Status :: 5 - Production/Stable",
     "Intended Audience :: Developers",

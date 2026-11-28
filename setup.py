@@ -2,9 +2,9 @@ from setuptools import setup, find_packages
 
 setup(
     name="mini-transformer",
-    version="1.1.0",
+    version="1.2.0",
     author="Padil",
-    description="A lightweight Transformer language model built 100% from scratch in pure NumPy with Multi-Head Latent Attention (MLA), Tiled FlashAttention-2, DeepSeek-R1 CoT Reasoning Engine, GGUF v3 Serialization, Sparse MoE, and Mamba SSM.",
+    description="A lightweight Transformer language model built 100% from scratch in pure NumPy with DeepSeek-R1 GRPO Reinforcement Learning, Agentic Tool-Use (ReAct), YaRN Long-Context Extension, Multi-Head Latent Attention (MLA), and Tiled FlashAttention-2.",
     long_description=open("README.md", "r", encoding="utf-8").read(),
     long_description_content_type="text/markdown",
     packages=find_packages(include=["mini_transformer*"]),

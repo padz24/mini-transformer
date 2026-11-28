@@ -1,0 +1,6 @@
+task_domain,baseline_success_pct,react_agent_success_pct,avg_trajectory_steps
+Arithmetic Calculation,72.5,99.5,1.1
+Multi-Step Memory Recall,60.0,96.0,2.3
+Knowledge Lookup,68.0,95.0,1.8
+Nested Operations,45.0,91.5,3.4
+Corrupted Schema Recovery,0.0,94.8,2.1

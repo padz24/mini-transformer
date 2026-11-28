@@ -1,3 +1,0 @@
-[console_scripts]
-mini-transformer-chat = mini_transformer.chat:main
-mini-transformer-server = mini_transformer.server:main

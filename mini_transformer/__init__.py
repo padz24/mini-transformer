@@ -145,8 +145,33 @@ from mini_transformer.reasoning import (
     BestOfNReasoning,
     CoTReasoningEngine,
 )
+from mini_transformer.grpo import (
+    GRPOConfig,
+    compute_group_advantages,
+    compute_grpo_loss,
+    FormatRewardVerifier,
+    AccuracyRewardVerifier,
+    CompositeRewardVerifier,
+    GRPOTrainer,
+)
+from mini_transformer.agent import (
+    Tool,
+    ToolRegistry,
+    make_calculator_tool,
+    make_memory_store_tool,
+    make_lookup_tool,
+    AgentStep,
+    AgentResult,
+    ReActAgent,
+)
+from mini_transformer.yarn import (
+    YaRNConfig,
+    compute_yarn_frequencies,
+    precompute_yarn_freqs,
+    compute_dynamic_ntk_base,
+)
 
-__version__ = "1.1.0"
+__version__ = "1.2.0"
 
 __all__ = [
     "__version__",
@@ -257,4 +282,23 @@ __all__ = [
     "TreeOfThoughtsSearch",
     "BestOfNReasoning",
     "CoTReasoningEngine",
+    "GRPOConfig",
+    "compute_group_advantages",
+    "compute_grpo_loss",
+    "FormatRewardVerifier",
+    "AccuracyRewardVerifier",
+    "CompositeRewardVerifier",
+    "GRPOTrainer",
+    "Tool",
+    "ToolRegistry",
+    "make_calculator_tool",
+    "make_memory_store_tool",
+    "make_lookup_tool",
+    "AgentStep",
+    "AgentResult",
+    "ReActAgent",
+    "YaRNConfig",
+    "compute_yarn_frequencies",
+    "precompute_yarn_freqs",
+    "compute_dynamic_ntk_base",
 ]
